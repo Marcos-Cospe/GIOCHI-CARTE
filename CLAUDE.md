@@ -41,7 +41,7 @@ file**: `index.html`. Pubblicata su GitHub Pages:
 
 ---
 
-## 2. Stato del progetto (ottobre 2026, `sw.js` = `sala-giochi-v63`)
+## 2. Stato del progetto (ottobre 2026, `sw.js` = `sala-giochi-v64`)
 
 **Giochi** (gruppi come in `GAME_CATEGORIES`):
 - *Carte*: Bisca, Scopa (anche Scopone), Briscola, Vecia, Cava Camisa, UNO,
@@ -275,15 +275,22 @@ aggiornare anche questo testo e i due paragrafi di regole in creazione sala e
 - **Scala 40, presa dagli scarti da non aperto**: bastano 40 punti calati nel
   turno, non serve usare la carta presa (scelta del proprietario); se non apre,
   "Rimetti la carta e pesca dal mazzo".
-- **Joputa** (regole decise con il proprietario): uguale o più alta, più carte
-  uguali insieme, 4 uguali di fila bruciano; 2 azzera, 10 brucia e rigiochi,
-  7 trasparente (giocabile su tutto), 4 fa saltare il turno (uno per ogni 4),
-  Jolly su tutto e poi serve **solo** un Asso o un Jolly (anche 2/10/7 non
-  bastano); si pesca fino a 3 finché c'è il mazzo; chi non può gioca raccoglie
-  la pila e salta il turno. **La pila si può raccogliere anche per scelta**
-  (deciso dal proprietario, novembre 2026; i bot la raccolgono solo se
-  costretti). Scelta mia, da confermare: inizia il primo a sinistra del
-  mazziere. Sul tavolo "pila N" è scritto grande sotto la pila.
+- **Joputa** (regole decise con il proprietario, riviste a dicembre 2026):
+  uguale o più alta, più carte uguali insieme; si pesca fino a 3 finché c'è
+  il mazzo; la pila si raccoglie quando si vuole (obbligatorio se non hai
+  mosse; i bot solo se costretti). Speciali: **2** su tutto, azzera; **3** su
+  tutto, si brucia e il giocatore dopo raccoglie la pila e perde il turno
+  (pila vuota: si brucia e basta); **10** su tutto, brucia pila e se stesso,
+  rigiochi; **7** normale, dopo serve 7 o 8; **8** normale, dopo serve 8 o
+  meno; **Jolly** su tutto, cambia giro (`m.dir`), trasparente (in due fa
+  rigiocare); dopo 7/8 valgono sempre 2, 3, 10, Jolly. **Carta uguale a quella
+  in cima al mucchio** (non 3/10): il giocatore dopo salta il turno (in due
+  rigiochi). **Tolte** su richiesta: 4 salta turno, 4 uguali di fila bruciano,
+  7 trasparente, "dopo il Jolly solo Asso o Jolly". Scelta mia, da confermare:
+  inizia il primo a sinistra del mazziere. Sul tavolo "pila N" è scritto
+  grande sotto la pila. Bot: con pila ≥4 giocano il 3; in due non sprecano il
+  Jolly; 20% di scelta casuale tra le normali (senza, 1 partita su 100 tra
+  soli bot girava all'infinito).
 - **Dama** (regola italiana, scelta del proprietario): la pedina muove e
   cattura solo in avanti e non cattura la dama; la dama muove e cattura di
   una sola casella, avanti e indietro, e può mangiare le dame. Priorità di
@@ -364,6 +371,12 @@ dispatch in `render()` · `stateKeyOf` · esclusione in `packMatch` e
   allineato). Da provare con due telefoni veri. Difficoltà del bot da tarare
   sul campo (contro un "umano" simulato perfetto perde 6-0 in un minuto).
 
+- **Joputa in due, partite senza fine**: con le regole di dicembre 2026 le
+  carte escono dal gioco solo con 3 e 10; bruciati tutti, in due può restare
+  un giro di carte (es. otto 8) che passa avanti e indietro per sempre:
+  2 partite su 300 tra soli bot (da 3 giocatori in su nessuna). Prima lo
+  evitava "4 uguali di fila bruciano", tolto dal proprietario. Proposte:
+  rimettere solo quella regola, o patta/Joputa dopo N giri senza carte bruciate.
 - **Dama**: manca la patta. Con poche dame per parte (es. 4 contro 4) una
   partita può non finire mai (visto tra due bot: 90+ mosse senza prese);
   proposta: patta dopo N mosse senza prese o con posizione ripetuta.

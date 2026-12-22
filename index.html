@@ -3146,7 +3146,7 @@ function renderCreaSala(){
     <div id="scala40-options-slot">${selectedGame==='scala40' ? scala40OptionsPanel() : ''}</div>
     <div id="poker-options-slot">${selectedGame==='poker' ? pokerOptionsPanel() : ''}</div>
     <div id="forza4-options-slot">${selectedGame==='forza4' ? forza4OptionsPanel() : ''}</div>
-    ${selectedGame==='joputa' ? `<p class="hint" style="margin-top:8px;">Da 2 a ${JOPUTA_MAX_PLAYERS} giocatori, mazzo doppio da Scala 40 con i jolly. 3 carte coperte, 3 scoperte sopra e 3 in mano; prima di iniziare puoi scambiare mano e scoperte. Si gioca una carta (o più uguali) uguale o più alta, oppure si raccoglie la pila (obbligatorio se non hai carte valide, ma puoi farlo anche per scelta); finché c'è il mazzo si torna a 3 in mano. Speciali: 2 azzera, 10 brucia e rigiochi, 7 trasparente, 4 fa saltare il turno, Jolly su tutto (dopo serve un Asso o un Jolly); 4 uguali di fila bruciano. L'ultimo con le carte è il Joputa.</p>` : ''}
+    ${selectedGame==='joputa' ? `<p class="hint" style="margin-top:8px;">Da 2 a ${JOPUTA_MAX_PLAYERS} giocatori, mazzo doppio da Scala 40 con i jolly. 3 carte coperte, 3 scoperte sopra e 3 in mano; prima di iniziare puoi scambiare mano e scoperte. Si gioca una carta (o più uguali) uguale o più alta, oppure si raccoglie la pila (obbligatorio se non hai carte valide, ma puoi farlo anche per scelta); finché c'è il mazzo si torna a 3 in mano. Speciali: 2 azzera; 3 si brucia e il giocatore dopo raccoglie la pila e perde il turno; 10 brucia la pila e rigiochi; dopo il 7 serve un 7 o un 8; dopo l'8 serve un 8 o meno; Jolly su tutto, cambia giro ed è trasparente. Carta uguale a quella sul mucchio: il giocatore dopo salta il turno. L'ultimo con le carte è il Joputa.</p>` : ''}
     ${selectedGame==='vecia' ? `<p class="hint" style="margin-top:8px;">Da 2 a ${VECIA_MAX_PLAYERS} giocatori. Si pesca a turno una carta coperta dal vicino di sinistra: chi resta con l'unico Fante di Spade spaiato è la Vecia. Partita secca, nessun punteggio.</p>` : ''}
     ${selectedGame==='battaglianavale' ? `<p class="hint" style="margin-top:8px;">Sempre e solo 2 giocatori. Posiziona le tue 5 navi, poi a turno tenta di colpire quelle nascoste dell'avversario. Chi affonda per primo tutta la flotta vince.</p>` : ''}
     ${selectedGame==='dama' ? `<p class="hint" style="margin-top:8px;">Sempre e solo 2 giocatori. La pedina muove e cattura solo in avanti e non può mai catturare una dama; la dama muove e cattura di una casella, avanti e indietro. La cattura è sempre obbligatoria (si deve prendere il maggior numero di pezzi).</p>` : ''}
@@ -3476,7 +3476,7 @@ function renderSoloSetup(){
         <span id="bot-count-label" style="font-family:'IBM Plex Mono',monospace;font-size:16px;min-width:20px;text-align:center;display:inline-block;">${botCount}</span>
         <button class="btn-secondary btn-small" type="button" onclick="changeBotCount(1)">+</button>
       </div>
-      ${selectedGame==='joputa' ? `<p class="hint" style="margin-top:8px;">Da 2 a ${JOPUTA_MAX_PLAYERS} giocatori, mazzo doppio da Scala 40 con i jolly. 3 carte coperte, 3 scoperte sopra e 3 in mano; prima di iniziare puoi scambiare mano e scoperte. Si gioca una carta (o più uguali) uguale o più alta, oppure si raccoglie la pila (obbligatorio se non hai carte valide, ma puoi farlo anche per scelta); finché c'è il mazzo si torna a 3 in mano. Speciali: 2 azzera, 10 brucia e rigiochi, 7 trasparente, 4 fa saltare il turno, Jolly su tutto (dopo serve un Asso o un Jolly); 4 uguali di fila bruciano. L'ultimo con le carte è il Joputa.</p>`
+      ${selectedGame==='joputa' ? `<p class="hint" style="margin-top:8px;">Da 2 a ${JOPUTA_MAX_PLAYERS} giocatori, mazzo doppio da Scala 40 con i jolly. 3 carte coperte, 3 scoperte sopra e 3 in mano; prima di iniziare puoi scambiare mano e scoperte. Si gioca una carta (o più uguali) uguale o più alta, oppure si raccoglie la pila (obbligatorio se non hai carte valide, ma puoi farlo anche per scelta); finché c'è il mazzo si torna a 3 in mano. Speciali: 2 azzera; 3 si brucia e il giocatore dopo raccoglie la pila e perde il turno; 10 brucia la pila e rigiochi; dopo il 7 serve un 7 o un 8; dopo l'8 serve un 8 o meno; Jolly su tutto, cambia giro ed è trasparente. Carta uguale a quella sul mucchio: il giocatore dopo salta il turno. L'ultimo con le carte è il Joputa.</p>`
         : vecia ? `<p class="hint" style="margin-top:8px;">Si pesca a turno una carta coperta dal vicino di sinistra: chi resta con l'unico Fante di Spade spaiato è la Vecia.</p>`
         : cavacamisa ? `<div id="cavacamisa-options-slot">${cavaCamisaOptionsPanel()}</div>`
         : uno ? `<div id="uno-options-slot">${unoOptionsPanel()}</div>`
@@ -6369,16 +6369,18 @@ function renderVeciaEnd(match, myId){
 // mano; a mazzo finito, svuotata la mano si giocano le scoperte, poi le
 // coperte alla cieca. L'ultimo che resta con delle carte e' il Joputa.
 //
-// Carte speciali:
+// Carte speciali (regole del proprietario, dicembre 2026):
 //  - 2  : si gioca su tutto e azzera la pila (dopo, va bene qualsiasi carta);
-//  - 10 : si gioca su tutto, brucia la pila e chi l'ha giocato rigioca;
-//  - 7  : trasparente, si gioca su tutto e non cambia il valore da battere
-//         (chi viene dopo deve superare la carta sotto il 7);
-//  - 4  : fa saltare il turno al giocatore successivo (uno per ogni 4 giocato);
-//  - Jolly: si gioca su tutto e porta la pila al massimo: dopo serve un Asso
-//         o un altro Jolly, altrimenti si raccoglie.
-// Quattro carte uguali di fila in cima alla pila la bruciano, come il 10.
-// Ordine: 3 < 4 < 5 < 6 < 8 < 9 < 10 < J < Q < K < A.
+//  - 3  : si gioca su tutto e si brucia; il giocatore dopo raccoglie la pila
+//         e perde il turno (con la pila vuota il 3 si brucia e basta);
+//  - 10 : si gioca su tutto, brucia la pila (e se stesso) e chi l'ha giocato
+//         rigioca;
+//  - 7  : normale da giocare, ma dopo serve un 7 o un 8;
+//  - 8  : normale da giocare, ma dopo serve una carta dall'8 in giu';
+//  - Jolly: si gioca su tutto, cambia il giro (in due: rigioca chi l'ha
+//         messo) ed e' trasparente: si batte la carta sotto.
+// Dopo il 7 e l'8 valgono sempre anche 2, 3, 10 e Jolly.
+// Ordine delle normali: 4 < 5 < 6 < 7 < 8 < 9 < J < Q < K < A.
 // =========================================================================
 const JOPUTA_MAX_PLAYERS = 6;
 const JOPUTA_VAL = {'2':2,'3':3,'4':4,'5':5,'6':6,'7':7,'8':8,'9':9,'10':10,'J':11,'Q':12,'K':13,'A':14};
@@ -6386,29 +6388,34 @@ const JOPUTA_BOT_THINK_MS = 900;
 
 function joputaKey(c){ return c.kind==='jolly' ? 'JOLLY' : c.rank; }
 function joputaKeyLabel(k){ return k==='JOLLY' ? 'Jolly' : k; }
-// Cosa c'e' da battere: si guarda la pila dall'alto saltando i 7 (trasparenti).
+// Cosa c'e' da battere: si guarda la pila dall'alto saltando i Jolly
+// (trasparenti). 3 e 10 non restano mai sulla pila: si bruciano subito.
 function joputaEffective(pile){
   for(let i=pile.length-1; i>=0; i--){
     const c = pile[i];
-    if(c.kind!=='jolly' && c.rank==='7') continue;
-    if(c.kind==='jolly') return { jolly:true, card:c };
+    if(c.kind==='jolly') continue;
     if(c.rank==='2') return { free:true, reset:true };
+    if(c.rank==='7') return { only78:true, card:c };
+    if(c.rank==='8') return { max8:true, card:c };
     return { value: JOPUTA_VAL[c.rank], card:c };
   }
   return { free:true };
 }
+function joputaSpecialAny(k){ return k==='JOLLY' || k==='2' || k==='3' || k==='10'; }
 function joputaCanPlay(card, pile){
-  const e = joputaEffective(pile);
   const k = joputaKey(card);
-  if(e.jolly) return k==='JOLLY' || k==='A';
-  if(k==='JOLLY' || k==='2' || k==='10' || k==='7') return true;
+  if(joputaSpecialAny(k)) return true;
+  const e = joputaEffective(pile);
   if(e.free) return true;
+  if(e.only78) return k==='7' || k==='8';
+  if(e.max8) return JOPUTA_VAL[k] <= 8;
   return JOPUTA_VAL[k] >= e.value;
 }
 function joputaTargetText(pile){
   const e = joputaEffective(pile);
-  if(e.jolly) return 'Jolly: serve un Asso o un Jolly';
   if(e.free) return e.reset ? 'Azzerata dal 2: va bene tutto' : 'Pila libera: va bene tutto';
+  if(e.only78) return 'Dopo il 7: serve un 7 o un 8';
+  if(e.max8) return "Dopo l'8: serve un 8 o meno";
   return 'Da battere: '+joputaKeyLabel(joputaKey(e.card))+' o più';
 }
 // forza "di tenuta" di una carta: serve ai bot per scegliere cosa lasciare scoperto
@@ -6416,8 +6423,8 @@ function joputaStrength(c){
   const k = joputaKey(c);
   if(k==='JOLLY') return 100;
   if(k==='10') return 90;
+  if(k==='3') return 88;
   if(k==='2') return 85;
-  if(k==='7') return 40;
   return JOPUTA_VAL[k];
 }
 function joputaSortHand(hand){
@@ -6458,11 +6465,12 @@ function joputaRefill(m, pid){
   const hand = m.hands[pid];
   while(hand.length<3 && m.drawPile.length) hand.push(m.drawPile.pop());
 }
+// m.dir: verso del giro (1 o -1), lo cambia il Jolly
 function joputaNextId(m, fromId, skip){
-  const ids = m.turnOrder, n = ids.length;
+  const ids = m.turnOrder, n = ids.length, dir = m.dir===-1 ? -1 : 1;
   let idx = ids.indexOf(fromId), steps = (skip||0) + 1, guard = 0;
   while(steps>0 && guard<n*8){
-    idx = (idx+1)%n; guard++;
+    idx = (idx+dir+n)%n; guard++;
     if(!m.finished.includes(ids[idx])) steps--;
   }
   return ids[idx];
@@ -6485,25 +6493,49 @@ function joputaMarkFinished(m, pid){
 // Mette sulla pila le carte giocate e applica gli effetti. Le carte sono gia'
 // state tolte da dove stavano (mano, scoperte o coperte).
 function joputaApplyPlay(m, pid, cards, extra){
-  m.pile.push(...cards);
   const k = joputaKey(cards[0]);
-  let run = 0;
-  for(let i=m.pile.length-1; i>=0 && joputaKey(m.pile[i])===k; i--) run++;
-  const burn = k==='10' || run>=4;
+  // in quanti si gioca adesso (prima che chi gioca possa aver finito):
+  // in due il Jolly non puo' cambiare giro e fa rigiocare
+  const activeBefore = joputaActiveIds(m).length;
+  // carta (o carte) uguale a quella in cima al mucchio: il giocatore dopo
+  // salta il turno (regola del proprietario). Non vale per 3 e 10, che non
+  // restano sulla pila.
+  const topBefore = m.pile[m.pile.length-1];
+  const same = !!topBefore && joputaKey(topBefore)===k && k!=='3' && k!=='10';
+  if(k==='3') m.burned += cards.length;   // il 3 non resta sulla pila: si brucia
+  else m.pile.push(...cards);
+  const burn = k==='10';
   joputaRefill(m, pid);
   const done = joputaMarkFinished(m, pid);
   if(burn){ m.burned += m.pile.length; m.pile = []; }
-  const skip = k==='4' ? cards.length : 0;
-  m.lastAction = Object.assign({ type:'play', playerId:pid, cards, burn, four: run>=4 && k!=='10', done }, extra||{});
-  if(joputaCheckEnd(m)) return;
-  if(burn && !done){ m.currentId = pid; m.lastAction.again = true; return; }
-  if(skip){
-    const skipped = [];
-    let cur = pid;
-    for(let i=0;i<skip;i++){ cur = joputaNextId(m, cur, 0); skipped.push(cur); }
-    m.lastAction.skipped = skipped;
+  m.lastAction = Object.assign({ type:'play', playerId:pid, cards, burn, done }, extra||{});
+  // 3: il giocatore dopo raccoglie la pila e perde il turno
+  let victim = null;
+  if(k==='3' && m.pile.length){
+    victim = joputaNextId(m, pid, 0);
+    if(victim===pid) victim = null;
+    else {
+      m.lastAction.victim = victim; m.lastAction.victimCount = m.pile.length;
+      m.hands[victim].push(...m.pile);
+      m.pile = [];
+    }
   }
-  m.currentId = joputaNextId(m, pid, skip);
+  let jollyAgain = false;
+  if(k==='JOLLY'){
+    if(activeBefore > 2){
+      if(cards.length % 2){ m.dir = m.dir===-1 ? 1 : -1; m.lastAction.reversed = true; }
+    } else jollyAgain = true;
+  }
+  if(joputaCheckEnd(m)) return;
+  if((burn || jollyAgain) && !done){ m.currentId = pid; m.lastAction.again = true; return; }
+  if(same){
+    const skipped = joputaNextId(m, pid, 0);
+    m.lastAction.skipped = [skipped];
+    m.currentId = joputaNextId(m, pid, 1);
+    if(m.currentId===pid) m.lastAction.again = true; // in due: rigiochi tu
+    return;
+  }
+  m.currentId = joputaNextId(m, victim || pid, 0);
 }
 function joputaCheckTurn(m, matchId, pid){
   return m && m.id===matchId && m.game==='joputa' && m.phase==='playing' && !m.mdeal && m.currentId===pid;
@@ -6612,11 +6644,20 @@ function joputaBotChoice(m, pid){
   if(!legal.length) return { type:'pickup' };
   const groups = {};
   legal.forEach(c=>{ const k=joputaKey(c); (groups[k]=groups[k]||[]).push(c); });
-  const special = k => k==='2' || k==='10' || k==='7' || k==='JOLLY';
-  let key = Object.keys(groups).filter(k=>!special(k)).sort((a,b)=>JOPUTA_VAL[a]-JOPUTA_VAL[b])[0];
-  // pila grossa e un 10 in mano: meglio bruciarla che lasciarla crescere
-  if(groups['10'] && m.pile.length>=6) key = '10';
-  if(!key) key = ['7','2','10','JOLLY'].find(k=>groups[k]);
+  let key = Object.keys(groups).filter(k=>!joputaSpecialAny(k)).sort((a,b)=>JOPUTA_VAL[a]-JOPUTA_VAL[b])[0];
+  // pila grossa: un 3 la regala al giocatore dopo, un 10 la brucia
+  if(groups['3'] && m.pile.length>=4) key = '3';
+  else if(groups['10'] && m.pile.length>=6) key = '10';
+  // ogni tanto un'altra carta normale valida: bot tutti uguali e senza caso
+  // finivano in giri identici ripetuti all'infinito (~1 partita su 100 tra
+  // soli bot)
+  const normals = Object.keys(groups).filter(k=>!joputaSpecialAny(k));
+  if(key && !joputaSpecialAny(key) && normals.length>1 && Math.random()<0.2) key = normals[Math.floor(Math.random()*normals.length)];
+  // in due il Jolly fa solo rigiocare con lo stesso limite: se non c'e' altro
+  // da giocare, poi si raccoglierebbe una pila ancora piu' grossa
+  const two = joputaActiveIds(m).length<=2;
+  if(!key) key = ['2','3', two?null:'JOLLY','10'].find(k=>k && groups[k]);
+  if(!key) return m.pile.length ? { type:'pickup' } : { type:'play', source: src, ids: groups['JOLLY'].map(c=>c.id) };
   return { type:'play', source: src, ids: groups[key].map(c=>c.id) };
 }
 async function scheduleJoputaBotMove(match){
@@ -6724,16 +6765,18 @@ function joputaActionText(m){
   if(!a) return '';
   const who = esc(nameOf(m, a.playerId));
   if(a.type==='start') return `Si comincia: tocca a <b>${who}</b>`;
-  if(a.type==='pickup') return `${who} non può giocare e raccoglie la pila (${a.count} cart${a.count===1?'a':'e'})`;
+  if(a.type==='pickup') return `${who} raccoglie la pila (${a.count} cart${a.count===1?'a':'e'})`;
   if(a.type==='blindFail') return `${who} gira alla cieca ${esc(scala40CardLabel(a.card))}: non va, raccoglie la pila (${a.count} carte)`;
   if(a.type==='play'){
     const k = joputaKey(a.cards[0]);
     let t = `${who} ${a.blind?'gira alla cieca e gioca':'gioca'} ${a.cards.length>1?a.cards.length+'× ':''}${a.cards.length>1?joputaKeyLabel(k):esc(scala40CardLabel(a.cards[0]))}`;
-    if(a.burn) t += a.four ? ' — 4 uguali: 🔥 pila bruciata!' : ' — 🔥 pila bruciata!';
+    if(a.burn) t += ' — 🔥 pila bruciata!';
     else if(k==='2') t += ' — pila azzerata';
-    else if(k==='7') t += ' — trasparente';
-    else if(k==='JOLLY') t += ' — ora serve un Asso o un Jolly';
-    if(a.skipped && a.skipped.length) t += ' — salta '+a.skipped.map(id=>esc(nameOf(m,id))).join(', ');
+    else if(k==='3') t += a.victim ? ` — 🔥 il 3 si brucia: <b>${esc(nameOf(m,a.victim))}</b> raccoglie la pila (${a.victimCount} cart${a.victimCount===1?'a':'e'}) e perde il turno` : ' — 🔥 il 3 si brucia';
+    else if(k==='7') t += ' — ora serve un 7 o un 8';
+    else if(k==='8') t += " — ora serve un 8 o meno";
+    else if(k==='JOLLY' && a.reversed) t += ' — 🔄 cambia giro';
+    if(a.skipped && a.skipped.length) t += ' — uguale alla carta sotto: '+a.skipped.map(id=>esc(nameOf(m,id))).join(', ')+' salta il turno';
     if(a.done) t += ` — <b>${who} ha finito le carte!</b> ✅`;
     else if(a.again) t += ' e rigioca';
     return t;
@@ -6800,7 +6843,7 @@ function joputaTableSVG(match, myId){
   // centro: mazzo da pescare, pila, carte bruciate
   const pcw = 38*fs, pch = 54*fs;
   const top = match.pile[match.pile.length-1];
-  const under = top && joputaKey(top)==='7' ? joputaEffective(match.pile).card : null;
+  const under = top && joputaKey(top)==='JOLLY' ? joputaEffective(match.pile).card : null;
   const deckSvg = match.drawPile.length
     ? `<g data-deck><image href="${POKER_BACK_IMG}" x="${cx-pcw-6*fs}" y="${cy-pch/2-6*fs}" width="${pcw}" height="${pch}" preserveAspectRatio="none"/></g>
        <text x="${cx-pcw/2-6*fs}" y="${cy+pch/2+4*fs}" text-anchor="middle" font-family="'IBM Plex Mono',monospace" font-size="${8*fs}" fill="#B9C4BC">mazzo ${match.drawPile.length}</text>`
@@ -6857,18 +6900,20 @@ function showJoputaRules(){
     </ul>
     <h3 style="margin:12px 0 4px;color:#D4AF6A;">Il turno</h3>
     <ul style="margin:0;padding-left:20px;">
-      ${li('Giochi una carta <b>uguale o più alta</b> di quella da battere (3 → 10 → J → Q → K → Asso). Più carte uguali si giocano insieme.')}
+      ${li('Giochi una carta <b>uguale o più alta</b> di quella da battere (4 → 9, J, Q, K, Asso). Più carte uguali si giocano insieme.')}
       ${li('Finché c\'è il mazzo, peschi fino a tornare a 3 carte in mano.')}
       ${li('Puoi <b>raccogliere la pila</b> quando vuoi; se non hai carte valide sei obbligato. Poi tocca al giocatore dopo.')}
     </ul>
     <h3 style="margin:12px 0 4px;color:#D4AF6A;">Carte speciali</h3>
     <ul style="margin:0;padding-left:20px;">
       ${li('<b>2</b>: si gioca su tutto e azzera la pila (dopo va bene tutto).')}
-      ${li('<b>10</b>: si gioca su tutto e brucia la pila; rigiochi tu.')}
-      ${li('<b>7</b>: si gioca su tutto ed è trasparente: chi viene dopo deve battere la carta sotto il 7.')}
-      ${li('<b>4</b>: il giocatore dopo salta il turno (uno per ogni 4 giocato).')}
-      ${li('<b>Jolly</b>: si gioca su tutto, ma dopo serve <b>solo un Asso o un Jolly</b> (2, 10 e 7 non valgono). Chi non li ha raccoglie la pila.')}
-      ${li('<b>4 carte uguali di fila</b> sulla pila la bruciano, anche messe da giocatori diversi; chi ha messo l\'ultima rigioca.')}
+      ${li('<b>3</b>: si gioca su tutto e si brucia; il giocatore dopo <b>raccoglie la pila e perde il turno</b>. Con la pila vuota il 3 si brucia e basta.')}
+      ${li('<b>10</b>: si gioca su tutto, brucia la pila (e se stesso); rigiochi tu.')}
+      ${li('<b>7</b>: si gioca come una carta normale, ma dopo serve <b>un 7 o un 8</b>.')}
+      ${li('<b>8</b>: si gioca come una carta normale, ma dopo serve <b>una carta dall\'8 in giù</b>.')}
+      ${li('<b>Jolly</b>: si gioca su tutto e <b>cambia il giro</b>; è trasparente: chi viene dopo batte la carta sotto. In due giocatori fa rigiocare chi l\'ha messo.')}
+      ${li('Dopo il 7 e l\'8 si possono sempre giocare anche 2, 3, 10 e Jolly. Il 4 è una carta normale.')}
+      ${li('Se giochi una o più carte <b>uguali a quella in cima al mucchio</b>, il giocatore dopo <b>salta il turno</b> (in due rigiochi tu).')}
     </ul>
     <h3 style="margin:12px 0 4px;color:#D4AF6A;">Fine</h3>
     <ul style="margin:0;padding-left:20px;">
@@ -6947,7 +6992,7 @@ function renderJoputaMatch(match, claim){
   const canDown = isMyTurn && src==='down';
   const legal = isMyTurn ? joputaHasLegalMove(match, myId) : true;
   const turnBar = `<div class="turn-bar ${isMyTurn?'mine':''}">${isMyTurn
-    ? (revealAll ? 'Tocca a <b>'+esc(nameOf(match,myId))+'</b>' : '► TOCCA A TE')+' · '+esc(joputaTargetText(match.pile))
+    ? (revealAll ? 'Tocca a <b>'+esc(nameOf(match,myId))+'</b>' : '► TOCCA A TE')+' · '+esc(joputaTargetText(match.pile))+(match.dir===-1?' · 🔄 giro invertito':'')
     : 'Tocca a <b>'+esc(nameOf(match,match.currentId))+'</b> — aspetta <button class="refresh-mini" onclick="forceResync()" title="Aggiorna">⟳</button>'}</div>`;
   const handHtml = hand.length ? `<div class="hand-grid6">${hand.map(c=>{
     const sel = joputaSelSource==='hand' && joputaSel.has(c.id);
